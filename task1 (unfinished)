@@ -1,0 +1,9 @@
+area<- as.numeric(area(ALAND))/1000000
+ohio <- ohio %>% mutate( pop_density = as.numeric(poptotal) / area)
+breaks <- classIntervals(ohio$pop_density, n = 7, style = "jenks")$brks
+leaflet(ohio) %>% addPolygons(fillColor = ~pal(pop_density), fillOpacity = 0.7, color = "black", weight = 1,
+
+addLegend( pal = pal, values = ~pop_density, position = "bottomright", title = "Population Density (people/km²)", opacity = 0.7)
+
+
+
